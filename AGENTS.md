@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CareerCraft AI rules
+- Keep AI prompts and Gateway calls in TanStack server functions; never expose or manually pass `LOVABLE_API_KEY` in browser code.

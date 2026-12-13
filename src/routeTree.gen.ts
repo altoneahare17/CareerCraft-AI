@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtsOptimizerRouteImport } from './routes/ats-optimizer'
+import { Route as CoverLetterRouteImport } from './routes/cover-letter'
+import { Route as CvBuilderRouteImport } from './routes/cv-builder'
+import { Route as ProfessionalEmailRouteImport } from './routes/professional-email'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtsOptimizerRoute = AtsOptimizerRouteImport.update({
+  id: '/ats-optimizer',
+  path: '/ats-optimizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoverLetterRoute = CoverLetterRouteImport.update({
+  id: '/cover-letter',
+  path: '/cover-letter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvBuilderRoute = CvBuilderRouteImport.update({
+  id: '/cv-builder',
+  path: '/cv-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessionalEmailRoute = ProfessionalEmailRouteImport.update({
+  id: '/professional-email',
+  path: '/professional-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ats-optimizer': typeof AtsOptimizerRoute
+  '/cover-letter': typeof CoverLetterRoute
+  '/cv-builder': typeof CvBuilderRoute
+  '/professional-email': typeof ProfessionalEmailRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ats-optimizer': typeof AtsOptimizerRoute
+  '/cover-letter': typeof CoverLetterRoute
+  '/cv-builder': typeof CvBuilderRoute
+  '/professional-email': typeof ProfessionalEmailRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ats-optimizer': typeof AtsOptimizerRoute
+  '/cover-letter': typeof CoverLetterRoute
+  '/cv-builder': typeof CvBuilderRoute
+  '/professional-email': typeof ProfessionalEmailRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ats-optimizer'
+    | '/cover-letter'
+    | '/cv-builder'
+    | '/professional-email'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ats-optimizer'
+    | '/cover-letter'
+    | '/cv-builder'
+    | '/professional-email'
+  id:
+    | '__root__'
+    | '/'
+    | '/ats-optimizer'
+    | '/cover-letter'
+    | '/cv-builder'
+    | '/professional-email'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtsOptimizerRoute: typeof AtsOptimizerRoute
+  CoverLetterRoute: typeof CoverLetterRoute
+  CvBuilderRoute: typeof CvBuilderRoute
+  ProfessionalEmailRoute: typeof ProfessionalEmailRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ats-optimizer': {
+      id: '/ats-optimizer'
+      path: '/ats-optimizer'
+      fullPath: '/ats-optimizer'
+      preLoaderRoute: typeof AtsOptimizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cover-letter': {
+      id: '/cover-letter'
+      path: '/cover-letter'
+      fullPath: '/cover-letter'
+      preLoaderRoute: typeof CoverLetterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv-builder': {
+      id: '/cv-builder'
+      path: '/cv-builder'
+      fullPath: '/cv-builder'
+      preLoaderRoute: typeof CvBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professional-email': {
+      id: '/professional-email'
+      path: '/professional-email'
+      fullPath: '/professional-email'
+      preLoaderRoute: typeof ProfessionalEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtsOptimizerRoute: AtsOptimizerRoute,
+  CoverLetterRoute: CoverLetterRoute,
+  CvBuilderRoute: CvBuilderRoute,
+  ProfessionalEmailRoute: ProfessionalEmailRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
