@@ -121,4 +121,5 @@ function getSafeGatewayMessage(code: string, outcome: string) {
     case "unknown":
       return "The AI service returned an unexpected result. Your form is unchanged; please try again later.";
   }
+  return "AI drafting couldn’t complete this request. Your form is unchanged; please try again later.";
 }

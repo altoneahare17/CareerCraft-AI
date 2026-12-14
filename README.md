@@ -1,44 +1,83 @@
-# Careercraft Cv Compass
+# CareerCraft AI — AI Resume & Career Assistant
 
-I am developing a project called CareerCraft AI — an AI Resume & Career Assistant for the CAPACITI AI Skills Acceleration Programme.
+CareerCraft AI is a web app that helps job seekers (graduates, professionals and career switchers) prepare application materials faster, without fabricating anything. It was built for the **CAPACITI AI Skills Acceleration Programme** project "AI-Powered Workplace Productivity Assistant".
 
-I have uploaded my project brief, documentation, presentation and existing HTML prototype (Archive.zip contains index.html, Project_Documentation.docx, Project_Presentation.pptx, Demo_Script.txt; the CAPACITI PDF is the requirements source).
+> **Status:** Preview and production build verified. Browser checks passed for all four tools, including live AI generation for CVs, cover letters, and professional emails. Automated tests passed (4/4).
 
-Please review the uploaded materials carefully and help me improve the existing application rather than starting from scratch.
+## Features
 
-My goals:
-- Create a professional, modern, responsive web application.
-- Include a CV Builder.
-- Include an ATS CV Optimizer that compares a CV against a job description.
-- Include an AI Cover Letter Generator.
-- Include an AI Professional Email Generator.
-- Improve the UI/UX with a clean dashboard, attractive layout, loading states and error messages.
-- Integrate actual AI functionality for text generation if possible, using a secure backend. Never expose API keys in frontend code.
-- Add responsible AI notices, factual validation guidance and privacy safeguards.
-- Make all features functional and test them.
-- Ensure the app is suitable for a professional live demonstration.
+| Feature | What it does | How it works |
+| --- | --- | --- |
+| **CV Builder** | Turns your details into a structured, ATS-readable CV draft | AI generation (server-side) |
+| **ATS CV Optimizer** | Compares your CV with a job description and shows matched and missing keywords | Local keyword-overlap analysis in the browser |
+| **Cover Letter Generator** | Drafts a tailored letter from your real evidence, the role and the company | AI generation (server-side) |
+| **Professional Email Generator** | Drafts a job-application or follow-up email with a subject line in a formal, warm or concise tone | AI generation (server-side) |
 
-Use the CAPACITI PDF as the source of project requirements. Preserve the project's purpose and explain any limitations or features that are not yet implemented.
+## Tech stack
 
-First analyze the existing code and propose improvements. Then implement the changes in manageable steps.
+- **Frontend:** React 19, TanStack Start and Router, TypeScript, Tailwind CSS, shadcn/ui (Radix)
+- **Backend:** TanStack server functions, so all AI calls run on the server
+- **AI:** Lovable AI Gateway (`@lovable.dev/ai-gateway`)
+- **Validation:** Zod schemas with length limits on every input
+- **Testing:** Vitest and Testing Library
+- **Built with:** [Lovable](https://lovable.dev)
 
-This project was built with [Lovable](https://lovable.dev).
+## Security and privacy
 
-## Build with Lovable
+- **No API keys in frontend code.** Generation goes through a server function (`src/lib/career-ai.functions.ts` → `src/lib/career-ai.server.ts`), and the gateway key exists only on the server.
+- **No personal data stored.** CV content and form inputs are not saved to a database.
+- **Prompt-injection guard.** User input is passed to the model as data (`applicantData`), never as instructions.
+- **Safe error messages.** Users see friendly errors, and internal details are logged on the server only.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6fac04b7-0d80-496c-9d18-1bfe6fadcffa).
+## Responsible AI
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+The system prompt tells the model to:
+- use only the facts the user supplied
+- never invent employers, dates, qualifications, skills, achievements or numbers
+- mark missing details with `[Add ...]` and uncertain claims with `[Verify this detail]`
 
-## Development
+The app also tells users that every output is a draft they must review. The ATS result is a keyword estimate, **not** a guaranteed ATS score, and users should add only skills they actually have.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Prompt engineering
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+Each prompt follows **Role → Context → Constraints → Output**:
+- **Role:** a careful career-writing assistant
+- **Context:** target role, company, job description and applicant details
+- **Constraints:** use supplied facts only, add placeholders for gaps, no implied experience
+- **Output:** a concise, professional plain-text draft with no preamble
+
+See `src/lib/career-ai.server.ts` for the exact prompts.
+
+## Running locally
+
+```bash
+npm install
+npm run dev      # start the dev server
+npm test         # run the tests
+npm run build    # production build
 ```
+
+AI generation needs the Lovable AI Gateway environment provided by Lovable. When run outside Lovable, the AI features return a friendly error, and the ATS Optimizer still works.
+
+## Project structure
+
+```
+src/
+  routes/            # Pages: dashboard, cv-builder, ats-optimizer, cover-letter, professional-email
+  components/career/ # Shared draft workspace and form fields
+  lib/
+    ats-analysis.ts      # Local keyword-overlap logic (+ tests)
+    career-ai.schema.ts  # Zod input validation
+    career-ai.functions.ts / career-ai.server.ts  # Secure server-side AI calls
+```
+
+## Known limitations and future work
+
+- The ATS Optimizer uses keyword matching, not AI, so it doesn't understand synonyms or context.
+- The email tones are formal, warm and concise. The CAPACITI brief also mentions informal and persuasive tones and audience options (client, manager, team), which are not implemented yet.
+- CV template switching and PDF export are not implemented yet.
+- Time saved hasn't been measured with real users yet.
+
+## Acknowledgements
+
+Built for the CAPACITI AI Skills Acceleration Programme.
